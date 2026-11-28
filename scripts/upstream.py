@@ -55,7 +55,7 @@ def release_candidate(repository, branch, base, release, existing_tag, resolve):
 
 
 def detect(root, repository, branch):
-    release = api("repos/metamod-fallguys/asext/releases/latest", missing_ok=True)
+    release = api("repos/metamod-svencoop/asext/releases/latest", missing_ok=True)
 
     def existing(tag):
         return api(f"repos/{repository}/git/ref/tags/{tag}", missing_ok=True) is not None
@@ -66,7 +66,7 @@ def detect(root, repository, branch):
         git(root, "check-ref-format", tag_ref)
         git(root / "asext", "fetch", "origin", tag_ref)
         asext = git(root / "asext", "rev-parse", "FETCH_HEAD^{commit}").stdout.strip()
-        metamod = api("repos/metamod-fallguys/metamod/commits/main")["sha"]
+        metamod = api("repos/metamod-svencoop/metamod/commits/main")["sha"]
         return asext, metamod
 
     return release_candidate(repository, branch,

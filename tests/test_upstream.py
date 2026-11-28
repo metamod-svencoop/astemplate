@@ -13,7 +13,7 @@ upstream = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(upstream)
 SHA_A = "a" * 40
 SHA_B = "b" * 40
-RELEASE = {"id": 42, "tag_name": "v1.0", "html_url": "https://github.com/metamod-fallguys/asext/releases/tag/v1.0"}
+RELEASE = {"id": 42, "tag_name": "v1.0", "html_url": "https://github.com/metamod-svencoop/asext/releases/tag/v1.0"}
 
 
 class Decisions(unittest.TestCase):
