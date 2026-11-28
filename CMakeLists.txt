@@ -18,6 +18,7 @@ if(NOT CMAKE_CONFIGURATION_TYPES AND NOT CMAKE_BUILD_TYPE)
 endif()
 include("${METAMOD_SOURCE_PATH}/cmake/Build.cmake")
 mmfg_configure_install_layout()
+include(cmake/GoldSrcExt.cmake)
 add_subdirectory(metamod)
 add_subdirectory(asext)
 
