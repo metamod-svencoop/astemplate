@@ -1,7 +1,7 @@
 # astemplate
 
 A minimal native AngelScript plugin for Sven Co-op using
-[metamod-fallguys](https://github.com/hzqst/metamod-fallguys).
+[metamod-svencoop](https://github.com/metamod-svencoop/metamod-svencoop) (Metamod `5:18`, x86 and x64).
 Use GitHub's **Use this template** button to start your own plugin repository.
 The pinned `metamod` and `asext` submodules are built from source alongside
 `astemplate`; installing the resulting package requires no separate DLL download.
@@ -9,9 +9,9 @@ The pinned `metamod` and `asext` submodules are built from source alongside
 ## Build
 
 Requirements: Git, CMake 3.21+, Python 3.8+ (3.12 for repository tests), internet
-access for the first dependency/gamedata download, and a 32-bit toolchain.
+access for the first dependency/gamedata download, and a 32-bit or 64-bit toolchain.
 Windows requires Visual Studio 2022 with Desktop development with C++.
-Linux requires GCC/G++ multilib, for example on Ubuntu:
+Linux requires GCC/G++ (plus multilib for x86 builds, for example on Ubuntu):
 
 ```sh
 sudo apt-get update
@@ -19,7 +19,7 @@ sudo apt-get install -y cmake git python3 gcc-multilib g++-multilib
 ```
 
 ```sh
-git clone --recursive https://github.com/metamod-fallguys/astemplate.git
+git clone --recursive https://github.com/metamod-svencoop/astemplate.git
 cd astemplate
 # Also needed after pulling a change to the submodules:
 git submodule update --init --recursive
@@ -28,28 +28,44 @@ git submodule update --init --recursive
 Windows (PowerShell or a developer command prompt):
 
 ```sh
+# x86 (32-bit)
 cmake -S . -B build/x86/Release -A Win32
 cmake --build build/x86/Release --config Release --parallel 4
 ctest --test-dir build/x86/Release -C Release --output-on-failure
 cmake --install build/x86/Release --config Release
-python scripts/package.py --config Release --platform windows
+python scripts/package.py --config Release --platform windows --arch x86
+
+# x64 (64-bit)
+cmake -S . -B build/x64/Release -A x64
+cmake --build build/x64/Release --config Release --parallel 4
+ctest --test-dir build/x64/Release -C Release --output-on-failure
+cmake --install build/x64/Release --config Release
+python scripts/package.py --config Release --platform windows --arch x64
 ```
 
 Linux:
 
 ```sh
+# x86 (32-bit)
 cmake -S . -B build/x86/Release -DCMAKE_BUILD_TYPE=Release
 cmake --build build/x86/Release --parallel 4
 ctest --test-dir build/x86/Release --output-on-failure
 cmake --install build/x86/Release
-python3 scripts/package.py --config Release --platform linux
+python3 scripts/package.py --config Release --platform linux --arch x86
+
+# x64 (64-bit)
+cmake -S . -B build/x64/Release -DMETAMOD_64BIT=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build/x64/Release --parallel 4
+ctest --test-dir build/x64/Release --output-on-failure
+cmake --install build/x64/Release
+python3 scripts/package.py --config Release --platform linux --arch x64
 ```
 
 For Debug, replace every `Release` with `Debug`. Use a separate build tree for
-each configuration. Installation defaults to `install/x86/<Config>`; an explicit
-`CMAKE_INSTALL_PREFIX` or `cmake --install --prefix` overrides it. The packaging
+each configuration and architecture. Installation defaults to `install/<arch>/<Config>`;
+an explicit `CMAKE_INSTALL_PREFIX` or `cmake --install --prefix` overrides it. The packaging
 script uses the default prefix. Windows installs matching PDBs for all three DLLs.
-Only x86 is supported; Linux platform flags are set before compiler detection.
+Both x86 and x64 are supported on Windows and Linux; Linux platform flags are set before compiler detection.
 
 Metamod resolves its transitive dependencies from recursive submodules or pinned
 FetchContent revisions, including the customized AngelScript headers. Existing
@@ -112,9 +128,9 @@ avoid depending on `metamod/src` or `asext/src` internals.
 
 ## CI and releases
 
-- Branch pushes and pull requests build Windows and Linux x86 Debug/Release,
+- Branch pushes and pull requests build Windows and Linux x86/x64 Debug/Release,
   run tests and formatting checks, then upload complete packages as artifacts.
-- Pushing any new tag builds both platforms in Release and publishes a GitHub
+- Pushing any new tag builds both platforms (x86 and x64) in Release and publishes a GitHub
   Release. For example, `git tag v0.1.0` followed by `git push origin v0.1.0`.
   Rerun a failed release workflow to retry uploading its packages.
 - Packages retain the `build/addons/` layout and include example scripts,

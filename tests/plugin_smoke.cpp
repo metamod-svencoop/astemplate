@@ -105,12 +105,12 @@ int main(int argc, char** argv)
     utilities.pfnLoadPlugin     = Load;
     utilities.pfnGetProcAddress = Resolve;
     plugin_info_t* info         = nullptr;
-    for (const char* version : {"", "5", "5:", "5::17", "5:17x", "-5:17", "5:16", "6:17", "999999999999:17"})
+    for (const char* version : {"", "5", "5:", "5::18", "5:18x", "-5:18", "5:17", "6:18", "999999999999:18"})
         Check(FALSE == query(version, &info, &utilities), "reject incompatible interface");
     Check(FALSE == query(nullptr, &info, &utilities), "reject null version");
-    Check(FALSE == query("5:17", nullptr, &utilities), "reject null info");
-    Check(TRUE == query("5:17", &info, &utilities), "accept supported interface");
-    Check(TRUE == query("5:18", &info, &utilities), "accept newer compatible minor");
+    Check(FALSE == query("5:18", nullptr, &utilities), "reject null info");
+    Check(TRUE == query("5:18", &info, &utilities), "accept supported interface");
+    Check(TRUE == query("5:19", &info, &utilities), "accept newer compatible minor");
     Check(PT_STARTUP == info->loadable && PT_NEVER == info->unloadable, "safe lifecycle flags");
     META_FUNCTIONS  functions{};
     meta_globals_t  globals{};

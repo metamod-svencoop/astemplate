@@ -16,13 +16,13 @@ mutil_funcs_t*   gpMetaUtilFuncs = nullptr;
 
 plugin_info_t Plugin_info = {
     META_INTERFACE_VERSION, "AngelScript Template", ASTEMPLATE_VERSION, __DATE__,
-    "astemplate contributors", "https://github.com/metamod-fallguys/astemplate",
+    "astemplate contributors", "https://github.com/metamod-svencoop/astemplate",
     "ASTEMPLATE", PT_STARTUP, PT_NEVER};
 
 namespace
 {
 constexpr int                                 kMinimumInterfaceMajor = 5;
-constexpr int                                 kMinimumInterfaceMinor = 17;
+constexpr int                                 kMinimumInterfaceMinor = 18;
 constexpr int                                 kScriptApiVersion      = 1;
 bool                                          g_attached             = false;
 fnASEXT_RegisterDocInitCallback               g_registerDoc          = nullptr;
@@ -86,7 +86,7 @@ C_DLLEXPORT int Meta_Query(const char* version, plugin_info_t** info, mutil_func
         return FALSE;
     if (!CompatibleInterface(version))
     {
-        utilities->pfnLogError(PLID, "Requires Metamod interface 5:17 or a newer 5.x minor version.");
+        utilities->pfnLogError(PLID, "Requires Metamod interface 5:18 or a newer 5.x minor version.");
         return FALSE;
     }
     gpMetaUtilFuncs = utilities;
